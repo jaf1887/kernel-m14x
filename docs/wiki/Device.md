@@ -29,7 +29,7 @@ A property may be empty or reflect the port. Cross-check the actual phone model 
 
 ## Why older reports mention ReCoreUI
 
-The [September device report](https://github.com/jaf1887/kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/DEVICE.md) recorded ReCoreUI 8.1 Ultra and `5.15.211-android13-8@MrPankaj24`. It predates the owner's One UI 8.5 update. The [archive audit](https://github.com/jaf1887/kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/PROJECT24_2026-09-24_AUDIT.md) describes a prebuilt ReSukiSU image. The current experimental recipe selects BakaSU.
+The [September device report](https://github.com/jaf1887/nexus-kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/DEVICE.md) recorded ReCoreUI 8.1 Ultra and `5.15.211-android13-8@MrPankaj24`. It predates the owner's One UI 8.5 update. The [archive audit](https://github.com/jaf1887/nexus-kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/PROJECT24_2026-09-24_AUDIT.md) describes a prebuilt ReSukiSU image. The current experimental recipe selects BakaSU.
 
 Updating a manager app does not replace the running kernel. Likewise, the intended release string above is a build goal. Capture the actual release string and build evidence separately.
 

@@ -1,4 +1,4 @@
-name: JAF Kernel Experimental Image Build
+name: Nexus Kernel Experimental Image Build
 
 # Manually triggered only. It must NOT flash a device or produce a release.
 on:
@@ -37,7 +37,7 @@ jobs:
       SOURCE_COMMIT: ${{ inputs.source_commit }}
       DEFCONFIG: ${{ inputs.defconfig }}
     steps:
-      - name: Check out JAF builder
+      - name: Check out Nexus Kernel builder
         uses: actions/checkout@v4
 
       - name: Validate explicit build inputs and source availability
@@ -131,7 +131,7 @@ jobs:
       - name: Upload experimental build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: jaf-kernel-unvalidated-${{ github.run_number }}
+          name: nexus-kernel-m14x-unvalidated-${{ github.run_number }}
           path: staged/
           if-no-files-found: error
           retention-days: 7

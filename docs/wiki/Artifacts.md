@@ -9,7 +9,7 @@ Extract one run into its own empty directory. Keep the original ZIP and run URL.
 | `READ_ME_FIRST.txt` | Packaging warning |
 | `run130-inputs.txt` | Actual source revisions recorded after integration |
 | `compiler.txt` | First line of the Clang version |
-| `resolved-jaf.config` | Configuration captured after preflight |
+| `resolved-nexus.config` | Configuration captured after preflight |
 | `kernel.config` | Available output configuration at staging time |
 | `build.log` | Combined compiler output if compilation started |
 | `Image` and `SHA256SUMS` | Raw kernel and its checksum |
@@ -33,7 +33,7 @@ Expect **Image: OK**. A missing entry, read error or mismatch means the check fa
 ```bash
 tar -tzf modules-not-flashable.tar.gz | head -n 20
 tar -tzf device-trees-not-flashable.tar.gz | head -n 20
-diff -u resolved-jaf.config kernel.config
+diff -u resolved-nexus.config kernel.config
 ```
 
 The lists show only the first 20 entries. Inspect the full lists before making a compatibility decision. No diff output with exit status 0 means the configurations match. If they differ, preserve both and trace which build step changed them.

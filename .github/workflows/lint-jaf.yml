@@ -1,4 +1,4 @@
-name: Lint JAF workflow
+name: Lint Nexus Kernel workflow
 
 on:
   push:

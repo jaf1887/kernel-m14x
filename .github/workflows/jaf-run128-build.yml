@@ -1,4 +1,4 @@
-name: JAF Run128 Experimental Compile
+name: Nexus Kernel Run128 Experimental Compile
 
 permissions:
   contents: read
@@ -792,7 +792,7 @@ jobs:
       - name: Upload experimental raw build results
         uses: actions/upload-artifact@v4
         with:
-          name: JAF-Run128-UNVALIDATED-${{ github.run_number }}
+          name: nexus-kernel-m14x-run128-unvalidated-${{ github.run_number }}
           path: staged/
           if-no-files-found: error
           retention-days: 7

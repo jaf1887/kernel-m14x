@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# JAF Kernel rollback backup for the owner's rooted SM-M146B.
+# Nexus Kernel rollback backup for the owner's rooted SM-M146B.
 # READS boot-related partitions into private Termux files. NEVER flashes.
 set -euo pipefail
 

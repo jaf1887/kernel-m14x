@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Source integration for an EXPERIMENTAL, non-flashable JAF Kernel Image.
+# Source integration for an EXPERIMENTAL, non-flashable Nexus Kernel Image.
 # Derived from the owner-supplied Project-24 Run130 build recipe; source refs
 # are pinned. Do not replace the original Samsung vendor source with AOSP GKI.
 KERNEL_DIR="${1:-kernel-src}"
@@ -11,7 +11,7 @@ BAKASU_SHA="${BAKASU_SHA:-239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb}"
 SUSFS_SHA="${SUSFS_SHA:-7af04b08f86a5f811cbea28805f96d52368e005f}"
 PATCHES_SHA="${PATCHES_SHA:-82c26549197e0288167514c4054e503049bc1051}"
 BBG_SHA="${BBG_SHA:-a54e0dc6cf0aff4dd87fec49644a02d2eb612905}"
-JAF_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NEXUS_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 die() { echo "STOP: $*" >&2; exit 3; }
 check_sha() {
@@ -20,7 +20,7 @@ check_sha() {
 for sha in "$EXPECTED_SOURCE_SHA" "$BAKASU_SHA" "$SUSFS_SHA" "$PATCHES_SHA" "$BBG_SHA"; do check_sha "$sha"; done
 [[ "$(git -C "$KERNEL_DIR" rev-parse HEAD)" == "$EXPECTED_SOURCE_SHA" ]] ||
   die "Samsung source SHA differs from the reviewed snapshot."
-EXPECTED_KERNEL_VERSION=5.15.211 bash "$JAF_REPO_ROOT/scripts/verify-source.sh" "$KERNEL_DIR"
+EXPECTED_KERNEL_VERSION=5.15.211 bash "$NEXUS_REPO_ROOT/scripts/verify-source.sh" "$KERNEL_DIR"
 [[ -f "$KERNEL_DIR/arch/arm64/configs/m14x_defconfig" ]] || die 'm14x_defconfig absent'
 for p in KernelSU susfs_repo patch_repo Baseband-guard; do
   [[ ! -e "$KERNEL_DIR/$p" && ! -L "$KERNEL_DIR/$p" ]] ||
@@ -55,10 +55,10 @@ cp susfs_repo/kernel_patches/include/linux/susfs_def.h include/linux/
 cp susfs_repo/kernel_patches/include/linux/susfs.h include/linux/
 # Preserve complete output and rejected hunks as downloadable Actions evidence.
 # Do not stop at the first "FAILED" message without preserving WHY it failed.
-mkdir -p "$JAF_REPO_ROOT/work/reports"
+mkdir -p "$NEXUS_REPO_ROOT/work/reports"
 capture_patch_failure() {
   local label="$1"
-  local report="$JAF_REPO_ROOT/work/reports"
+  local report="$NEXUS_REPO_ROOT/work/reports"
   printf '\nSTOP: %s contains rejected source hunks.\n' "$label" >&2
   echo 'Rejected files:' >&2
   find fs include kernel security -type f -name '*.rej' -print 2>/dev/null | tee "$report/rejected-files.txt" >&2 || true
@@ -80,18 +80,18 @@ capture_patch_failure() {
 }
 # Run #2 proved that 51 supplies the Samsung replacements for four header
 # hunks in 50. Prepare that composition before patching; never tolerate rejects.
-python3 "$JAF_REPO_ROOT/scripts/prepare-run130-susfs.py" \
+python3 "$NEXUS_REPO_ROOT/scripts/prepare-run130-susfs.py" \
   susfs_repo/kernel_patches/50_add_susfs_in_gki-android13-5.15.patch \
   patch_repo/for_devhunter1/51_susfs_fix.patch \
-  "$JAF_REPO_ROOT/work/reports/susfs-50-prepared.patch"
-if ! patch --batch --forward -p1 < "$JAF_REPO_ROOT/work/reports/susfs-50-prepared.patch" \
-     > "$JAF_REPO_ROOT/work/reports/susfs-50-patch.log" 2>&1; then
-  cat "$JAF_REPO_ROOT/work/reports/susfs-50-patch.log" >&2
+  "$NEXUS_REPO_ROOT/work/reports/susfs-50-prepared.patch"
+if ! patch --batch --forward -p1 < "$NEXUS_REPO_ROOT/work/reports/susfs-50-prepared.patch" \
+     > "$NEXUS_REPO_ROOT/work/reports/susfs-50-patch.log" 2>&1; then
+  cat "$NEXUS_REPO_ROOT/work/reports/susfs-50-patch.log" >&2
   capture_patch_failure 'SUSFS 50'
 fi
 if ! patch --batch --forward -p1 < patch_repo/for_devhunter1/51_susfs_fix.patch \
-     > "$JAF_REPO_ROOT/work/reports/susfs-51-patch.log" 2>&1; then
-  cat "$JAF_REPO_ROOT/work/reports/susfs-51-patch.log" >&2
+     > "$NEXUS_REPO_ROOT/work/reports/susfs-51-patch.log" 2>&1; then
+  cat "$NEXUS_REPO_ROOT/work/reports/susfs-51-patch.log" >&2
   capture_patch_failure 'Project-24 SUSFS 51'
 fi
 
@@ -111,7 +111,7 @@ patch --batch --forward -p1 < patch_repo/Droidspace/droidspace_for_1330.patch ||
 if find . -name '*.rej' -print -quit | grep -q .; then
   die 'Patch reject files exist; integration is incomplete.'
 fi
-mkdir -p "$JAF_REPO_ROOT/work/reports"
+mkdir -p "$NEXUS_REPO_ROOT/work/reports"
 {
   printf 'source_commit=%s\n' "$EXPECTED_SOURCE_SHA"
   printf 'bakasu_commit=%s\n' "$(git -C KernelSU rev-parse HEAD)"
@@ -119,5 +119,5 @@ mkdir -p "$JAF_REPO_ROOT/work/reports"
   printf 'project24_patches_commit=%s\n' "$(git -C patch_repo rev-parse HEAD)"
   printf 'baseband_guard_commit=%s\n' "$(git -C Baseband-guard rev-parse HEAD)"
   printf 'recipe=Project-24 Run130 (selected pinned features; not full reproduction)\n'
-} > "$JAF_REPO_ROOT/work/reports/run130-inputs.txt"
+} > "$NEXUS_REPO_ROOT/work/reports/run130-inputs.txt"
 echo "Pinned source integration completed. Compile/test Image and matching modules; DO NOT FLASH."

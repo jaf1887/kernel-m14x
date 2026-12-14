@@ -1,4 +1,4 @@
-# JAF Kernel · Galaxy M14 5G
+# Nexus Kernel · Galaxy M14 5G
 
 This project builds an experimental ARM64 kernel for the **Samsung Galaxy M14 5G (SM-M146B, m14x)** running a **One UI 8.5 port from the Galaxy S23 FE**. The phone determines the kernel target. The S23 FE supplies the ROM.
 
@@ -27,7 +27,7 @@ This project builds an experimental ARM64 kernel for the **Samsung Galaxy M14 5G
 
 These are separate milestones. The current documentation describes the experimental recipe. It does not certify a successful boot.
 
-[Repository](https://github.com/jaf1887/kernel-m14x) · [Build history](https://github.com/jaf1887/kernel-m14x/actions) · [Report a problem](https://github.com/jaf1887/kernel-m14x/issues)
+[Repository](https://github.com/jaf1887/nexus-kernel-m14x) · [Build history](https://github.com/jaf1887/nexus-kernel-m14x/actions) · [Report a problem](https://github.com/jaf1887/nexus-kernel-m14x/issues)
 
 ---
 

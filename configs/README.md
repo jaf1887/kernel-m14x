@@ -1,4 +1,4 @@
-# Full original JAF Kernel configuration
+# Full original Run130 configuration
 
 The owner extracted `Project24-m14x-jaf1887.config` from the original compiled Project-24 kernel's embedded IKCONFIG and changed only `CONFIG_LOCALVERSION` to `"@jaf1887"`. The file is ~232 KiB.
 

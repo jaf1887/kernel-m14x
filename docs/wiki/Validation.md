@@ -4,7 +4,7 @@
 
 Keep a separate record for each build and firmware combination. Mark an item **untested** if no evidence exists.
 
-- [ ] Record the JAF commit, workflow URL, source manifest, compiler version and final configuration.
+- [ ] Record the Nexus Kernel commit, workflow URL, source manifest, compiler version and final configuration.
 - [ ] Confirm the build job succeeded and the Image checksum matches.
 - [ ] Identify the required modules and device trees for the exact M14 hardware and firmware.
 - [ ] Review kernel and module ABI compatibility. Check symbol versions, required exports and module release metadata. A matching release string alone is insufficient.
@@ -28,11 +28,11 @@ Compare against the same ROM on a known working kernel. Record existing ROM defe
 
 ## Report a problem
 
-Search [existing issues](https://github.com/jaf1887/kernel-m14x/issues) first. Use one issue per distinct failure and give the earliest failing step in the title.
+Search [existing issues](https://github.com/jaf1887/nexus-kernel-m14x/issues) first. Use one issue per distinct failure and give the earliest failing step in the title.
 
 ```text
 Title: [Run130] <step> fails with <first error>
-JAF commit and Actions URL:
+Nexus Kernel commit and Actions URL:
 Source revision and compiler:
 Device model and ROM, if relevant:
 Last known working build, if any:

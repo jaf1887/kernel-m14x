@@ -1,4 +1,4 @@
-name: JAF Kernel CI
+name: Nexus Kernel CI
 
 on:
   push:

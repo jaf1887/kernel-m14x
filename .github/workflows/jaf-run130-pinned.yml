@@ -1,4 +1,4 @@
-name: JAF Run130 Pinned Experimental Build
+name: Nexus Kernel — Experimental Build
 
 # Manual only; never flashes a device and never creates a GitHub release.
 on:
@@ -22,7 +22,7 @@ jobs:
       BBG_SHA: a54e0dc6cf0aff4dd87fec49644a02d2eb612905
       PATCHES_SHA: 82c26549197e0288167514c4054e503049bc1051
     steps:
-      - name: Check out JAF build scripts
+      - name: Check out Nexus Kernel build scripts
         uses: actions/checkout@v4
 
       - name: Install compiler and build prerequisites
@@ -61,7 +61,7 @@ jobs:
           PATCHES_SHA="$PATCHES_SHA" \
             bash scripts/integrate-run130.sh kernel-src
 
-      - name: Configure JAF identity and required features
+      - name: Configure module-compatible release and required features
         shell: bash
         run: |
           set -euo pipefail
@@ -86,7 +86,7 @@ jobs:
             echo 'STOP: CONFIG_LOCALVERSION_AUTO must be disabled' >&2
             exit 3
           fi
-          cp "$cfg" work/reports/resolved-jaf.config
+          cp "$cfg" work/reports/resolved-nexus.config
           clang --version | head -n 1 > work/reports/compiler.txt
 
       - name: Compile raw Image plus MATCHING modules and device trees
@@ -123,7 +123,28 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: jaf-run130-experimental-${{ github.run_number }}
+          name: nexus-kernel-m14x-experimental-${{ github.run_number }}
           path: staged/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload Run130 diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-kernel-m14x-diagnostics-${{ github.run_number }}
+          path: |
+            staged/*.log
+            staged/*.txt
+            staged/*.rej
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload resolved configuration
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-kernel-m14x-config-${{ github.run_number }}
+          path: staged/*.config
           if-no-files-found: warn
           retention-days: 7

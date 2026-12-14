@@ -1,4 +1,4 @@
-# JAF Kernel — rollback and flash readiness gates (SM-M146B)
+# Nexus Kernel — rollback and flash readiness gates (SM-M146B)
 
 **Status:** the experimental Image compiled successfully, with matching-release modules and matching device-tree blobs; this is NOT an on-phone boot test. The [offline report](https://github.com/jaf1887/my-project/actions/runs/35910680064) cannot certify the existing ROM's boot image, module installation paths, or recovery.
 
@@ -28,10 +28,10 @@ In Termux (inspect the downloaded script before running):
 
 ```bash
 pkg install curl -y
-curl -fsSLo "$HOME/jaf-backup.sh" \
+curl -fsSLo "$HOME/nexus-backup.sh" \
   https://raw.githubusercontent.com/jaf1887/my-project/main/scripts/backup-boot-partitions-termux.sh
-cat "$HOME/jaf-backup.sh"
-bash "$HOME/jaf-backup.sh"
+cat "$HOME/nexus-backup.sh"
+bash "$HOME/nexus-backup.sh"
 ```
 
 Before executing, charge the phone, reserve sufficient space and allow ReSukiSU root permission only if the script is what you expected. Do not interrupt a block-device read; any `.partial` copy is **invalid**. The output folder is private Termux storage and may be lost if Termux is removed, phone storage is wiped or the phone fails to boot.

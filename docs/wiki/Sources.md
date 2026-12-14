@@ -1,10 +1,10 @@
 # Source and provenance
 
-The build repository stores scripts and configuration. The workflow fetches the Linux source separately. Record **both** the JAF commit selected in Actions and the upstream revisions it used.
+The build repository stores scripts and configuration. The workflow fetches the Linux source separately. Record **both** the Nexus Kernel commit selected in Actions and the upstream revisions it used.
 
 ## Run130 input manifest
 
-These pins come from the [workflow at the documented revision](https://github.com/jaf1887/kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/.github/workflows/jaf-run130-pinned.yml). Compare future builds with their own workflow and `run130-inputs.txt`.
+These pins come from the [workflow at the documented revision](https://github.com/jaf1887/nexus-kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/.github/workflows/jaf-run130-pinned.yml). Compare future builds with their own workflow and `run130-inputs.txt`.
 
 | Input | Pinned Git commit |
 | --- | --- |
@@ -30,7 +30,7 @@ Changing `SUBLEVEL` only changes the version declaration. It cannot supply missi
 
 Keep the workflow run URL, actual source manifest, compiler version, resolved configuration and output hashes together. Pinned Git commits identify source inputs. The runner image and packages can change, so two runs can still produce different binaries. Investigate a mismatch before treating either as a reference.
 
-Further reading · [Source audit](https://github.com/jaf1887/kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/SOURCE_AUDIT.md) · [Original archive inspection](https://github.com/jaf1887/kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/PROJECT24_ZIP_INSPECTION.md)
+Further reading · [Source audit](https://github.com/jaf1887/nexus-kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/SOURCE_AUDIT.md) · [Original archive inspection](https://github.com/jaf1887/nexus-kernel-m14x/blob/3740cd4ad90c4645e7b7b63cbccfac4a30a201ea/docs/PROJECT24_ZIP_INSPECTION.md)
 
 ---
 

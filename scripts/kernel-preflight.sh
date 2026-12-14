@@ -39,7 +39,7 @@ for key in CONFIG_CGROUP_PIDS CONFIG_CGROUP_DEVICE CONFIG_BRIDGE_NETFILTER CONFI
   fi
 done
 if [[ "$missing" == 1 ]]; then
-  echo 'STOP: build config is not yet the agreed jaf1887 target.' >&2
+  echo 'STOP: build config is not yet the Nexus Kernel Run130 target.' >&2
   exit 3
 fi
 echo 'Configuration passes these checks only. This does not verify source, ABI, bootability, or flash safety.'
