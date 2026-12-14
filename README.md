@@ -1,4 +1,17 @@
-# JAF Kernel · Samsung Galaxy M14 5G
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/branding/nexus-kernel-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/branding/nexus-kernel-logo-light.svg">
+  <img width="100%" alt="Nexus Kernel — Engineered at the Core." src="assets/branding/nexus-kernel-banner.svg">
+</picture>
+
+<h1 align="center">Nexus Kernel</h1>
+<p align="center">
+<img alt="Linux 5.15.211" src="https://img.shields.io/badge/Linux-5.15.211-38BDF8">
+<img alt="Samsung SM-M146B" src="https://img.shields.io/badge/Galaxy_M14_5G-SM--M146B-0B1120">
+<img alt="ARM64" src="https://img.shields.io/badge/ARM64-8B5CF6">
+<img alt="Experimental" src="https://img.shields.io/badge/status-experimental-orange">
+<a href="https://github.com/jaf1887/nexus-kernel-m14x/actions/workflows/jaf-run130-pinned.yml"><img alt="Run130 build" src="https://github.com/jaf1887/nexus-kernel-m14x/actions/workflows/jaf-run130-pinned.yml/badge.svg?branch=main"></a>
+</p>
 
 **[Project wiki](docs/wiki/Home.md)** · [Build guide](docs/wiki/Build.md) · [Troubleshooting](docs/wiki/Troubleshooting.md) · [Validation checklist](docs/wiki/Validation.md)
 
@@ -6,6 +19,12 @@ Experimental ARM64 kernel build scripts for the **Samsung Galaxy M14 5G** (`SM-M
 
 > [!WARNING]
 > **Do not flash the build artifacts.** The BakaSU integration on `main` has not been verified by a full kernel build or a device boot test. A raw `Image` cannot be used as a Samsung `boot.img`.
+
+## What we can verify
+
+Run130 checks the Samsung source revision, applies pinned integrations, resolves the board configuration and checks required settings before compilation. The source selector rejects a different Linux base. The [architecture](docs/ARCHITECTURE.md) explains why the vendor modules and board description matter even when these checks pass.
+
+BakaSU, SUSFS, Baseband-guard and the Exynos Droidspaces changes remain experimental. See [known issues](docs/KNOWN_ISSUES.md) and [compatibility limits](docs/COMPATIBILITY.md) before interpreting results.
 
 ## Build target
 
@@ -22,10 +41,10 @@ The [Run130 workflow](.github/workflows/jaf-run130-pinned.yml) records the full 
 
 ## Run the experimental build
 
-1. Open [Run130 in GitHub Actions](https://github.com/jaf1887/kernel-m14x/actions/workflows/jaf-run130-pinned.yml).
+1. Open [Run130 in GitHub Actions](https://github.com/jaf1887/nexus-kernel-m14x/actions/workflows/jaf-run130-pinned.yml).
 2. Select **Run workflow**, choose **main** and confirm **Run workflow**. Pushing a commit does not start this workflow.
 3. Open the run and check the integration, configuration and compilation steps. If a step fails, start with its first error.
-4. Under **Artifacts**, look for `jaf-run130-experimental-<run number>`. The workflow attempts to upload diagnostic files even after a failure, so an artifact alone does not prove the build succeeded.
+4. Under **Artifacts**, look for `nexus-kernel-m14x-experimental-<run number>`. The workflow attempts to upload diagnostic files even after a failure, so an artifact alone does not prove the build succeeded.
 
 | File | What to check |
 | --- | --- |
@@ -39,8 +58,8 @@ Before packaging, verify the module ABI, device trees and boot image layout agai
 ## Local development on Linux
 
 ```bash
-git clone https://github.com/jaf1887/kernel-m14x.git
-cd kernel-m14x
+git clone https://github.com/jaf1887/nexus-kernel-m14x.git
+cd nexus-kernel-m14x
 bash scripts/kernel-preflight.sh /path/to/Project24-m14x-jaf1887.config
 ```
 
@@ -57,3 +76,20 @@ The [September 2026 archive audit](docs/PROJECT24_2026-09-24_AUDIT.md) identifie
 [Device findings](docs/DEVICE.md) · [Source audit](docs/SOURCE_AUDIT.md) · [Archive inspection](docs/PROJECT24_ZIP_INSPECTION.md) · [Build notes](docs/BUILD_FROM_SOURCE.md)
 
 Preserve upstream copyright and licence notices. Remove device identifiers, credentials and personal backups from any logs or files you share.
+
+## Review a build
+
+Keep the numbered experimental bundle together. The separate diagnostics and config downloads help isolate failures without downloading an Image. Follow the [test protocol](docs/TESTING.md) and [rollback gates](docs/ROLLBACK_AND_FLASH_GATES.md). Root privileges increase the impact of a compromised app. A mismatched boot image can cause data loss or leave the device unable to start.
+
+## Project resources
+
+| For | Start here |
+| --- | --- |
+| Students | [Project overview](docs/PROJECT_OVERVIEW.md) · [Classroom presentation](docs/presentation/NEXUS_KERNEL_PROJECT.md) |
+| Builders | [Build guide](docs/BUILD_GUIDE.md) · [Source manifest](docs/wiki/Sources.md) · [Migration record](docs/REBRANDING_MIGRATION.md) |
+| Contributors | [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) |
+| Redistributors | [Upstream authors and licensing](docs/UPSTREAM_CREDITS.md) · [Branding](docs/BRANDING.md) |
+
+---
+
+<p align="center"><strong>Nexus Kernel</strong> · Engineered at the Core. · Maintained by jaf1887</p>

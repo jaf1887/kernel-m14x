@@ -29,7 +29,7 @@ In Termux (inspect the downloaded script before running):
 ```bash
 pkg install curl -y
 curl -fsSLo "$HOME/nexus-backup.sh" \
-  https://raw.githubusercontent.com/jaf1887/my-project/main/scripts/backup-boot-partitions-termux.sh
+  https://raw.githubusercontent.com/jaf1887/nexus-kernel-m14x/main/scripts/backup-boot-partitions-termux.sh
 cat "$HOME/nexus-backup.sh"
 bash "$HOME/nexus-backup.sh"
 ```
