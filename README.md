@@ -1,5 +1,7 @@
 # JAF Kernel · Samsung Galaxy M14 5G
 
+**[Project wiki](docs/wiki/Home.md)** · [Build guide](docs/wiki/Build.md) · [Troubleshooting](docs/wiki/Troubleshooting.md) · [Validation checklist](docs/wiki/Validation.md)
+
 Experimental ARM64 kernel build scripts for the **Samsung Galaxy M14 5G** (`SM-M146B`, `m14x`) running **One UI 8.5 ported from the Samsung Galaxy S23 FE**. This repository contains the build scripts and configuration. The build fetches the Samsung kernel source separately.
 
 > [!WARNING]
