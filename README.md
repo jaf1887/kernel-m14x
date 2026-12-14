@@ -2,15 +2,15 @@
 
 **Target device:** `SM-M146B`, ReCoreUI 8.1 Ultra. **Existing kernel:** `5.15.211-android13-8@MrPankaj24`.
 
-**Goal:** compile an independently built `5.15.211-android13-8@jaf1887` Samsung Galaxy M14 5G kernel, rebuilding matching modules and retaining compatible ReSukiSU, SUSFS and Baseband-guard features. This is **NOT a completed build or flashable ZIP**.
+**Goal:** compile an independently built `5.15.211-android13-8@jaf1887` Samsung Galaxy M14 5G kernel, rebuilding matching modules and retaining compatible BakaSU, SUSFS and Baseband-guard features. This is **NOT a completed build or flashable ZIP**.
 
-## Pinned integration reference (updated 24 September 2026)
+## BakaSU integration and historical image audit
 
 - Oldest uploaded Image reported `v4.2.0-rc2-6d18926a@ReSukiSU`; the next reported `v4.2.0-rc2-9be0f347@ReSukiSU`.
 - The [24 September 2026 uploaded ZIP audit](docs/PROJECT24_2026-09-24_AUDIT.md) confirms the latest Image reports **`v4.2.0-rc3-6803643e@ReSukiSU`** and still uses `5.15.211-android13-8@MrPankaj24`.
-- Current pinned ReSukiSU integration reference: [`6803643e19e2e6e8287f96461aabb93bdd6c47fa`](https://github.com/ReSukiSU/ReSukiSU/commit/6803643e19e2e6e8287f96461aabb93bdd6c47fa). This pin is not proof of tested JAF compatibility.
+- Current pinned BakaSU integration reference: [`239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb`](https://github.com/Baka-SU/BakaSU/commit/239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb). This pin is not proof of tested JAF compatibility.
 
-**Do not confuse the Manager APK/ksud update with a kernel update.** A newly installed manager does not replace the ReSukiSU code compiled into the running kernel.
+**Do not confuse the Manager APK/ksud update with a kernel update.** A newly installed manager does not replace the BakaSU code compiled into the running kernel.
 
 ## Existing device evidence
 
@@ -27,13 +27,13 @@ On a **Linux PC**, after obtaining an exact source commit that contains the matc
 export SOURCE_URL='https://github.com/REPLACE_WITH_VERIFIED_MATCHING_KERNEL.git'
 export SOURCE_REF='REPLACE_WITH_VERIFIED_KERNEL_COMMIT'
 export EXPECTED_KERNEL_VERSION='5.15.211'
-export RESUKISU_SHA='6803643e19e2e6e8287f96461aabb93bdd6c47fa'
+export BAKASU_SHA='239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb'
 bash scripts/prepare-kernel.sh
 ```
 
-The script **stops on a mismatched base version** and checks that upstream ReSukiSU setup actually installed the pinned commit. It does not attempt to extract C source from a compiled `Image`.
+The script **stops on a mismatched base version** and checks that the BakaSU checkout matches the pinned commit. It does not attempt to extract C source from a compiled `Image`.
 
-Then restore the *matched* original defconfig (the user-provided `Image` embeds IKCONFIG), determine the source's precise Samsung toolchain/firmware build requirements, resolve all ReSukiSU and SUSFS patch conflicts, and inspect the resulting `.config` including `CONFIG_KSU=y`. Only when these conditions are met run:
+Then restore the *matched* original defconfig (the user-provided `Image` embeds IKCONFIG), determine the source's precise Samsung toolchain/firmware build requirements, resolve all BakaSU and SUSFS patch conflicts, and inspect the resulting `.config` including `CONFIG_KSU=y`. Only when these conditions are met run:
 
 ```bash
 bash scripts/build-image.sh
@@ -73,4 +73,4 @@ The experimental workflow now uses a pinned observed **devhunter1 5.15.211** sou
 
 ## Active next step — Run130 pinned integration attempt
 
-The new [Run130-pinned experimental GitHub Actions workflow](.github/workflows/jaf-run130-pinned.yml) uses the identified devhunter1 5.15.211 Samsung source, pinned ReSukiSU RC3, SUSFS, Baseband-guard and the Exynos 1330 Droidspaces patch. It **attempts** to build a raw Image with newly built modules and DTBs while preserving compiler and patch logs. It does **not** flash, publish a release, or claim to reproduce all of Pankaj's optimization patches. Read [Run130 build instructions](docs/GITHUB_ACTIONS.md#c-new-run130-pinned-experimental-source-integration-and-compilation). Its output is not flashable or known bootable; first fix any failed source integration / build errors, then review ABI and real-device testing before package work.
+The new [Run130-pinned experimental GitHub Actions workflow](.github/workflows/jaf-run130-pinned.yml) uses the identified devhunter1 5.15.211 Samsung source, pinned BakaSU, SUSFS, Baseband-guard and the Exynos 1330 Droidspaces patch. It **attempts** to build a raw Image with newly built modules and DTBs while preserving compiler and patch logs. It does **not** flash, publish a release, or claim to reproduce all of Pankaj's optimization patches. Read [Run130 build instructions](docs/GITHUB_ACTIONS.md#c-new-run130-pinned-experimental-source-integration-and-compilation). Its output is not flashable or known bootable; first fix any failed source integration / build errors, then review ABI and real-device testing before package work.

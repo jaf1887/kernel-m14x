@@ -16,7 +16,7 @@ if [[ ! -f "$OUT_DIR/.config" ]]; then
   echo "Missing $OUT_DIR/.config: configure the exact SM-M146B device/firmware defconfig before building." >&2; exit 2
 fi
 if ! grep -qx 'CONFIG_KSU=y' "$OUT_DIR/.config"; then
-  echo 'CONFIG_KSU=y was not found in resolved .config; refusing to call this a ReSukiSU kernel.' >&2; exit 2
+  echo 'CONFIG_KSU=y was not found in resolved .config; refusing to call this a BakaSU kernel.' >&2; exit 2
 fi
 if ! grep -qx 'CONFIG_KSU_SUSFS=y' "$OUT_DIR/.config"; then
   echo 'CONFIG_KSU_SUSFS=y was not found in resolved .config; SUSFS must remain enabled.' >&2; exit 2

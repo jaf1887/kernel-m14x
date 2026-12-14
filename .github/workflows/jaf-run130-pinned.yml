@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 120
     env:
       SOURCE_SHA: 906601a25962356b037817ed5deaa483b44b9233
-      RESUKISU_SHA: fa8311f632a215b5381ec644627c6198d1e8a13e
+      BAKASU_SHA: 239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb
       SUSFS_SHA: 7af04b08f86a5f811cbea28805f96d52368e005f
       BBG_SHA: a54e0dc6cf0aff4dd87fec49644a02d2eb612905
       PATCHES_SHA: 82c26549197e0288167514c4054e503049bc1051
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           EXPECTED_SOURCE_SHA="$SOURCE_SHA" \
-          RESUKISU_SHA="$RESUKISU_SHA" \
+          BAKASU_SHA="$BAKASU_SHA" \
           SUSFS_SHA="$SUSFS_SHA" \
           BBG_SHA="$BBG_SHA" \
           PATCHES_SHA="$PATCHES_SHA" \

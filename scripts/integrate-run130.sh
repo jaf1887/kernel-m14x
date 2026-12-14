@@ -7,7 +7,7 @@ set -euo pipefail
 KERNEL_DIR="${1:-kernel-src}"
 KERNEL_DIR="$(cd "$KERNEL_DIR" && pwd)"
 EXPECTED_SOURCE_SHA="${EXPECTED_SOURCE_SHA:-906601a25962356b037817ed5deaa483b44b9233}"
-RESUKISU_SHA="${RESUKISU_SHA:-fa8311f632a215b5381ec644627c6198d1e8a13e}"
+BAKASU_SHA="${BAKASU_SHA:-239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb}"
 SUSFS_SHA="${SUSFS_SHA:-7af04b08f86a5f811cbea28805f96d52368e005f}"
 PATCHES_SHA="${PATCHES_SHA:-82c26549197e0288167514c4054e503049bc1051}"
 BBG_SHA="${BBG_SHA:-a54e0dc6cf0aff4dd87fec49644a02d2eb612905}"
@@ -17,7 +17,7 @@ die() { echo "STOP: $*" >&2; exit 3; }
 check_sha() {
   [[ "$1" =~ ^[0-9a-fA-F]{40}$ ]] || die "Not a full source SHA: $1"
 }
-for sha in "$EXPECTED_SOURCE_SHA" "$RESUKISU_SHA" "$SUSFS_SHA" "$PATCHES_SHA" "$BBG_SHA"; do check_sha "$sha"; done
+for sha in "$EXPECTED_SOURCE_SHA" "$BAKASU_SHA" "$SUSFS_SHA" "$PATCHES_SHA" "$BBG_SHA"; do check_sha "$sha"; done
 [[ "$(git -C "$KERNEL_DIR" rev-parse HEAD)" == "$EXPECTED_SOURCE_SHA" ]] ||
   die "Samsung source SHA differs from the reviewed snapshot."
 EXPECTED_KERNEL_VERSION=5.15.211 bash "$JAF_REPO_ROOT/scripts/verify-source.sh" "$KERNEL_DIR"
@@ -33,7 +33,7 @@ clone_pinned() {
   git -C "$KERNEL_DIR/$dest" checkout --detach "$sha"
   [[ "$(git -C "$KERNEL_DIR/$dest" rev-parse HEAD)" == "$sha" ]] || die "$dest checkout mismatch"
 }
-clone_pinned https://github.com/ReSukiSU/ReSukiSU.git KernelSU "$RESUKISU_SHA"
+clone_pinned https://github.com/Baka-SU/BakaSU.git KernelSU "$BAKASU_SHA"
 clone_pinned https://gitlab.com/simonpunk/susfs4ksu.git susfs_repo "$SUSFS_SHA"
 clone_pinned https://github.com/MrPankaj24/kernel_patch.git patch_repo "$PATCHES_SHA"
 clone_pinned https://github.com/vc-teahouse/Baseband-guard.git Baseband-guard "$BBG_SHA"
@@ -46,7 +46,7 @@ grep -qF 'obj-$(CONFIG_KSU) += kernelsu/' drivers/Makefile ||
   printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
 grep -qF 'source "drivers/kernelsu/Kconfig"' drivers/Kconfig ||
   printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
-[[ -f KernelSU/kernel/Kconfig ]] || die 'ReSukiSU Kconfig missing'
+[[ -f KernelSU/kernel/Kconfig ]] || die 'BakaSU Kconfig missing'
 
 # Upstream SUSFS files and the two Run130 source-level patches. NEVER mask
 # rejected hunks, clear *.rej, or claim success if either patch fails.
@@ -114,7 +114,7 @@ fi
 mkdir -p "$JAF_REPO_ROOT/work/reports"
 {
   printf 'source_commit=%s\n' "$EXPECTED_SOURCE_SHA"
-  printf 'resukisu_commit=%s\n' "$(git -C KernelSU rev-parse HEAD)"
+  printf 'bakasu_commit=%s\n' "$(git -C KernelSU rev-parse HEAD)"
   printf 'susfs_commit=%s\n' "$(git -C susfs_repo rev-parse HEAD)"
   printf 'project24_patches_commit=%s\n' "$(git -C patch_repo rev-parse HEAD)"
   printf 'baseband_guard_commit=%s\n' "$(git -C Baseband-guard rev-parse HEAD)"
