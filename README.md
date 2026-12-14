@@ -1,6 +1,6 @@
 # JAF Kernel · Samsung Galaxy M14 5G
 
-Experimental ARM64 kernel build scripts for the **Samsung Galaxy M14 5G** (`SM-M146B`, `m14x`) running ReCoreUI 8.1 Ultra. This repository contains the build scripts and configuration. The build fetches the Samsung kernel source separately.
+Experimental ARM64 kernel build scripts for the **Samsung Galaxy M14 5G** (`SM-M146B`, `m14x`) running **One UI 8.5 ported from the Samsung Galaxy S23 FE**. This repository contains the build scripts and configuration. The build fetches the Samsung kernel source separately.
 
 > [!WARNING]
 > **Do not flash the build artifacts.** The BakaSU integration on `main` has not been verified by a full kernel build or a device boot test. A raw `Image` cannot be used as a Samsung `boot.img`.
@@ -9,7 +9,8 @@ Experimental ARM64 kernel build scripts for the **Samsung Galaxy M14 5G** (`SM-M
 
 | Component | Run130 configuration |
 | --- | --- |
-| Device | Exynos 1330 · `m14x_defconfig` |
+| Target hardware | Galaxy M14 5G · Exynos 1330 · `m14x_defconfig` |
+| Current ROM | One UI 8.5 port from the Galaxy S23 FE |
 | Target kernel release | `5.15.211-android13-8@jaf1887` |
 | Samsung kernel source | [devhunter1/android_kernel_samsung_s5e8535 at `906601a`](https://github.com/devhunter1/android_kernel_samsung_s5e8535/commit/906601a25962356b037817ed5deaa483b44b9233) |
 | BakaSU | [Baka-SU/BakaSU at `239e1e8`](https://github.com/Baka-SU/BakaSU/commit/239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb) |
